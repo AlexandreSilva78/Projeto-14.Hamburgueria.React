@@ -5,7 +5,7 @@ export * from './Menu';
 export * from './Register';
 export * from './Checkout';
 export * from './CompletePayment';
-export * from './Admin';
+//export * from './Admin/index.js';
 export * from './Admin/EditProducts';
 export * from './Admin/NewProducts';
 export * from './Admin/Orders';

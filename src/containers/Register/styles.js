@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Link as ReactLink } from 'react-router-dom';
-import BackgroundLogin from '../../assets/background/bacground-login.jpg';
-import Background from '../../assets/bacground/background-fast-food-removebg.png';
+import BackgroundLogin from '../../assets/bacground/background-black-rajado-login.jpg';
+import Background from '../../assets/background/background-fast-food-no-bg.png';
 
 export const Container = styled.div`
     display: flex;

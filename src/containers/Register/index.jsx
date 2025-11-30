@@ -4,7 +4,7 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-import Logo from '../../assets/Logo-Sanny-burguer-removebg.png';
+import Logo from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
 import { Button } from '../../components/Button';
 import { api } from "../../services/api";
 import {

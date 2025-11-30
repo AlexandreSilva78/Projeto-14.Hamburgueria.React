@@ -1,7 +1,7 @@
-import { UserCircle, ShoppingCart } from '@phosphor-incons/react';
+import { UserCircleIcon, ShoppingCartIcon } from '@phosphor-icons/react';
 import { useNavigate, useResolvedPath } from 'react-router-dom';
 import { useUser } from '../../hooks/UserContext.jsx';
-import { Carrinho } from '../../assets/carrinho-de-compras.png';
+import { Carrinho } from '../../assets/icons/carrinho-de-compras.png';
 import { 
     Container, 
     HeaderLink, 
@@ -40,7 +40,7 @@ export function Header(){
                 </Navigation>
                 <Options>
                     <Profile>
-                        <UserCircle color='#fff' size={24} />
+                        <UserCircleIcon color='#fff' size={24} />
                         <div>
                             <p>
                                 Olá, <span>{userInfo.name}</span>
@@ -49,9 +49,9 @@ export function Header(){
                         </div>
                     </Profile>
                         <LinkContainer>
-                            <ShoppingCart color='#fff' size={24} />
+                            <ShoppingCartIcon color='#fff' size={24} />
                             <HeaderLink to='/carrinho'>
-                            <img src='../../assets/carrinho-de-compras.png' 
+                            <img src='../../assets/icons/carrinho-de-compras.png' 
                             alt='imagem-carrinho-de-compras' 
                             classeName={Carrinho} />
                             Carrinho

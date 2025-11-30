@@ -32,7 +32,7 @@ export const EditButton = styled.button`
         background-color: ${(props) => props.theme.purple};
 
         svg {
-            fill: background-color: ${(props) => props.theme.white};
+            fill: ${(props) => props.theme.white};
         }
     }
     

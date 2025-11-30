@@ -1,5 +1,5 @@
 import { SignOutIcon } from '@phosphor-icons/react';
-import logo from '../../assets/bacground/logo-sanny-burguer-removebg.png';
+import logo from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
 
 import { useUser } from '../../hooks/UserContext';
 import { navLinks } from './navLinks';

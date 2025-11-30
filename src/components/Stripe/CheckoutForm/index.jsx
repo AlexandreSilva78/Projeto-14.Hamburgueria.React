@@ -4,7 +4,7 @@ import {
     useStripe,
     useElements
 } from "@stripe/react-stripe-js";
-import { navigate, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import '../styles.css';
 import { useCart } from "../../../hooks/CartContext";
 import { api } from "../../../services/api";
@@ -66,7 +66,7 @@ export default function CheckoutForm() {
                         `/complete?payment_intent_client_secret=${paymentIntent.client_secret}`,
                     );
                 }, 3000);
-                
+
                 clearCart();
                 toast.success('Pedido realizado com sucesso! 👌');
             } else if (status === 409) {
@@ -77,55 +77,55 @@ export default function CheckoutForm() {
 
         } catch (error) {
             toast.error('😭 Falha no sistema! Tente novamente.🤯');
-        }
-    } else {
-        navigate(
-            `/complete?payment_intent_client_secret=${paymentIntent.client_secret}`,
-        );
-}
+        }/* else {
+            
+                    navigate(
+                        `/complete?payment_intent_client_secret=${paymentIntent.client_secret}`,
+                    );
+        }*/
 
-setIsLoading(false);
-  };
+        setIsLoading(false);
+    };
 
-const paymentElementOptions = {
-    layout: "accordion"
-}
+    const paymentElementOptions = {
+        layout: "accordion"
+    }
 
-return (
-    <div className="container">
-        <form id="payment-form" onSubmit={handleSubmit}>
+    return (
+        <div className="container">
+            <form id="payment-form" onSubmit={handleSubmit}>
 
-            <PaymentElement id="payment-element" options={paymentElementOptions} />
-            <button
-                disabled={isLoading || !stripe || !elements}
-                id="submit"
-                className="buttom"
-            >
-                <span id="button-text">
-                    {isLoading ? (
-                        <div className="spinner" id="spinner"></div>
-                    ) : (
-                        "Pagar Agora"
-                    )}
-                </span>
-            </button>
-            {/* Show any error or success messages */}
-            {message && <div id="payment-message">{message}</div>}
-        </form>
-
-        <div id="dpm-annatotion">
-            <p>
-                Os métodos de pagamento são disponibilizados de acordo com sua região.&nbsp;
-                <link
-                    href={dpmCheckerLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id="dpm-integration-checker"
+                <PaymentElement id="payment-element" options={paymentElementOptions} />
+                <button
+                    disabled={isLoading || !stripe || !elements}
+                    id="submit"
+                    className="buttom"
                 >
-                    Ver métodos de pagamento
-                </link>
-            </p>
+                    <span id="button-text">
+                        {isLoading ? (
+                            <div className="spinner" id="spinner"></div>
+                        ) : (
+                            "Pagar Agora"
+                        )}
+                    </span>
+                </button>
+                {/* Show any error or success messages */}
+                {message && <div id="payment-message">{message}</div>}
+            </form>
+
+            <div id="dpm-annatotion">
+                <p>
+                    Os métodos de pagamento são disponibilizados de acordo com sua região.&nbsp;
+                    <link
+                        href={dpmCheckerLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id="dpm-integration-checker"
+                    >
+                        Ver métodos de pagamento
+                    </link>
+                </p>
+            </div>
         </div>
-    </div>
-);
+    );
 }

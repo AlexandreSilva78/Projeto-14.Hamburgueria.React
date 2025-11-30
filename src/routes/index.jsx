@@ -25,7 +25,7 @@ export function Router() {
                 <Route path="/carrinho" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/complete" element={<CompletePayment />} />
-            <Route />
+            </Route>
 
             <Route path='/admin' element={<AdminLayout/>}>
                 <Route path='/admin/pedidos' element={<Orders/>} />

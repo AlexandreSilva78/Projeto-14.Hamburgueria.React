@@ -1,6 +1,6 @@
 import styled from 'styled-components';
-import BannerHome from '../../assets/banner/banner-home.png';
-import Background from '../../assets/bacground/background-fast-food-removebg.png';
+import BannerHome from '../../assets/banner/banner-home.jpg';
+import Background from '../../assets/background/background-fast-food-no-bg.png';
 
 export const Banner = styled.div`
     background: url('${BannerHome}');

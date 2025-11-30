@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import BannerHamburguer from "../../assets/banner/bannerHamburguer.svg";
-import Background from '../../assets/bacground/background-fast-food-removebg.png';
+import Background from '../../assets/background/background-fast-food-no-bg.png';
 import { Link } from "react-router-dom";
 
 
@@ -39,7 +39,7 @@ export const Banner = styled.div`
 
         span {
             display: block;
-            color: #fff
+            color: #fff;
             font-size: 20px;
         }
     }
