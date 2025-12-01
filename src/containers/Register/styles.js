@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Link as ReactLink } from 'react-router-dom';
-import BackgroundLogin from '../../assets/bacground/background-black-rajado-login.jpg';
+import BackgroundLogin from '../../assets/background/background-black-rajado-login.jpg';
 import Background from '../../assets/background/background-fast-food-no-bg.png';
 
 export const Container = styled.div`

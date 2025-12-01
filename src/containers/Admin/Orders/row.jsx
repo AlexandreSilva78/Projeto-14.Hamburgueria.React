@@ -54,7 +54,7 @@ export function Row({ row, setOrders, orders }) {
         <TableCell component="th" scope="row">
           {row.orderId}
         </TableCell>
-        <TableCell>{row.names}</TableCell>
+        <TableCell>{row.name}</TableCell>
         <TableCell>{formatDate(row.data)}</TableCell>
         <TableCell>
           <SelectStatus
@@ -108,12 +108,12 @@ export function Row({ row, setOrders, orders }) {
 }
 
 Row.propTypes = {
-  orders: PropTypes.array.isRequered,
-  setOrdes: PropTypes.fun.isRequered,
+  orders: PropTypes.array.isRequired,
+  setOrders: PropTypes.func.isRequired,
   row: PropTypes.shape({
-    ordeId: PropTypes.string.isRequired,
+    orderId: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
-    date: PropTypes.string.isRequired,
+    data: PropTypes.string.isRequired,
     products: PropTypes.arrayOf(
       PropTypes.shape({
         id: PropTypes.number.isRequired,

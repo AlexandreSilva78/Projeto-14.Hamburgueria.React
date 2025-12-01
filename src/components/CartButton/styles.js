@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const ContainerButton = styled.Button`
+export const ContainerButton = styled.button`
     background-color: #9758a6;
     width: 100%;
     border: 0;

@@ -1,7 +1,7 @@
 import { UserCircleIcon, ShoppingCartIcon } from '@phosphor-icons/react';
 import { useNavigate, useResolvedPath } from 'react-router-dom';
 import { useUser } from '../../hooks/UserContext.jsx';
-import { Carrinho } from '../../assets/icons/carrinho-de-compras.png';
+import Carrinho  from '../../assets/icons/carrinho-de-compras.png';
 import { 
     Container, 
     HeaderLink, 

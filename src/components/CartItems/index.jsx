@@ -6,9 +6,8 @@ import {
     ProductImage, 
     ProductTotalPrice, 
     TrashImage, 
-    deleteProduct 
 } from './styles';
-import { TrashIcon } from '../../assets/icons/trash.svg';
+import TrashIcon from '../../assets/icons/trash.svg';
 import { formatPrice } from '../../utils/formatPrice';
 
 export function CartItems(){

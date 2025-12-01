@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import Texture from '../../assets/bacground/Textura.png';
+import Texture from '../../assets/background/Textura.png';
 import Background from '../../assets/background/background-fast-food-no-bg.png';
 
 export const Container = styled.div`

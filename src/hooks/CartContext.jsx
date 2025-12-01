@@ -24,7 +24,7 @@ export const CartProvider = ({children}) => {
             setCartProducts(newProductsInCart);
         }
 
-        updateLocalStorange(newProductsInCart);
+        updateLocalStorage(newProductsInCart);
     };
 
      const clearCart = () => {
@@ -37,7 +37,7 @@ export const CartProvider = ({children}) => {
         const newCart = cartProducts.filter((prd) => prd.id !== productId)
 
         setCartProducts(newCart);
-        updateLocalStorange(newCart);
+        updateLocalStorage(newCart);
     };
 
     const increaseProduct = (productId) => {
@@ -48,7 +48,7 @@ export const CartProvider = ({children}) => {
         });
 
         setCartProducts(newCart);
-        updateLocalStorange(newCart);
+        updateLocalStorage(newCart);
     };
 
     const decreaseProduct = (productId) => {
@@ -62,7 +62,7 @@ export const CartProvider = ({children}) => {
         });
 
           setCartProducts(newCart);
-          updateLocalStorange(newCart);
+          updateLocalStorage(newCart);
         } else {
             deleteProduct(productId);
         }

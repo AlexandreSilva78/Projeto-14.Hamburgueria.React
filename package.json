@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
+  "description": "Your package description",
+  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
