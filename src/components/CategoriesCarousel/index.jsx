@@ -13,7 +13,15 @@ export function CategoriesCarousel() {
     useEffect(() => {
         async function loadCategories() {
             const { data } = await api.get('/categories');
-            setCategories(data);
+
+            const formattedCategories = data.map(category => ({
+                ...category,
+                url: category.path
+                    ? `http://localhost:3001/uploads/categories/${category.path}`
+                    : null,
+            }));
+
+            setCategories(formattedCategories);
         }
 
         loadCategories();
@@ -46,20 +54,13 @@ export function CategoriesCarousel() {
             <Carousel
                 responsive={responsive}
                 infinite={true}
-                partialVisbile={false}
+                partialVisible={false}
                 itemClass='carousel-item'
             >
                 {categories.map((category) => (
-                    <ContainerItens key={category.id} imageUrl={category.url}>
+                    <ContainerItens key={category.id} $imageUrl={category.url}>
                         <CategoryButton
-                            onClick={() => {
-                                navigate(
-                                    {
-                                        pathname: '/cardapio',
-                                        search: `?categoria=${category.id}`
-                                    },
-                                )
-                            }}                            
+                            to={`/cardapio?categoria=${category.id}`}
                         >
                             {category.name}
                         </CategoryButton>

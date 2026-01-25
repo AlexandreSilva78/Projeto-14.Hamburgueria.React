@@ -4,12 +4,16 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-import Logo from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
+import { useState } from 'react';
+import { EyesIcon, EyeSlashIcon } from '@phosphor-icons/react';
+
+import Logo from '../../assets/logotipo/logo-melhorado-fundo-preto.png';
 import { Button } from '../../components/Button';
 import { api } from "../../services/api";
 import {
     Container,
     LeftContainer,
+    LogoImage,
     RightContainer,
     Title,
     Form,
@@ -18,6 +22,9 @@ import {
 } from './styles';
 
 export function Register() {
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const navigate = useNavigate();
 
@@ -80,7 +87,7 @@ export function Register() {
     return (
         <Container>
             <LeftContainer>
-                <img src={Logo} alt='logo-sannyburguer' />
+                <LogoImage img src={Logo} alt='logo-sannyburguer' />
             </LeftContainer>
             <RightContainer>
                 <Title>
@@ -101,12 +108,36 @@ export function Register() {
 
                     <InputContainer>
                         <label>Senha:</label>
-                        <input type="password" {...register("password")} />
+                        <div className="password-wrapper">
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                {...register("password")}
+                            />
+
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                            >
+                                {showPassword ? <EyeSlashIcon size={22} /> : <EyesIcon size={22} />}
+                            </button>
+                        </div>
                         <p>{errors?.password?.message}</p>
                     </InputContainer>
                     <InputContainer>
                         <label>Confirmar Senha:</label>
-                        <input type="password" {...register("confirmPassword")} />
+                        <div className="password-wrapper">
+                            <input
+                                type={showConfirmPassword ? 'text' : 'password'}
+                                {...register("confirmPassword")}
+                            />
+
+                            <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            >
+                                {showConfirmPassword ? <EyeSlashIcon size={22} /> : <EyesIcon size={22} />}
+                            </button>
+                        </div>
                         <p>{errors?.confirmPassword?.message}</p>
                     </InputContainer>
                     <Button type="submit">Criar Conta</Button>

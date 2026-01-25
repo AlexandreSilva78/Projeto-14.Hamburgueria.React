@@ -1,4 +1,4 @@
-import Logo  from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
+import Logo  from '../../assets/logotipo/logo-melhorado-fundo-preto.png';
 import { Banner, Container, Content, Title } from './styles';
 import { CartItems, CartResume,} from '../../components';
 export function Cart(){

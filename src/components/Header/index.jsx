@@ -1,31 +1,38 @@
-import { UserCircleIcon, ShoppingCartIcon } from '@phosphor-icons/react';
-import { useNavigate, useResolvedPath } from 'react-router-dom';
+import { UserCircleIcon } from '@phosphor-icons/react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useUser } from '../../hooks/UserContext.jsx';
-import Carrinho  from '../../assets/icons/carrinho-de-compras.png';
-import { 
-    Container, 
-    HeaderLink, 
-    LinkContainer, 
-    Logout, 
-    Navigation, 
-    Options, 
+import Carrinho from '../../assets/icons/carrinho-de-compras.png';
+import Logo from '../../assets/logotipo/logo-melhorado-fundo-preto.png';
+import { useCart } from "../../hooks/CartContext";
+import {
+    Container,
+    HeaderLink,
+    LinkContainer,
+    Logout,
+    Navigation,
+    Options,
     Profile,
-    Content
+    LoginLink,
+    Content,
+    LeftLogo
 } from './styles.js'
 
-export function Header(){
+export function Header() {
+    const { cartProducts } = useCart();
+    const cartCount = cartProducts.reduce((acc, p) => acc + p.quantity, 0);
     const navigate = useNavigate();
     const { logout, userInfo } = useUser();
 
-    const { pathname } = useResolvedPath();
+    const { pathname } = useLocation();
 
-    function logoutUser(){
+    function logoutUser() {
         logout();
         navigate('/login');
     }
 
     return (
-        <Container> 
+        <Container>
+            <LeftLogo src={Logo} alt="logo-sannyburguer" />
             <Content>
                 <Navigation>
                     <div>
@@ -42,21 +49,25 @@ export function Header(){
                     <Profile>
                         <UserCircleIcon color='#fff' size={24} />
                         <div>
-                            <p>
-                                Olá, <span>{userInfo.name}</span>
-                            </p>
-                            <Logout onClick={logoutUser}>Sair</Logout>
+                            {userInfo?.token ? (
+                                <>
+                                    <p>
+                                        Olá, <span>{userInfo.name}</span>
+                                    </p>
+                                    <Logout onClick={logoutUser}>Sair</Logout>
+                                </>
+                            ) : (
+                                <LoginLink to="/login">Entrar</LoginLink>
+                            )}
                         </div>
                     </Profile>
-                        <LinkContainer>
-                            <ShoppingCartIcon color='#fff' size={24} />
-                            <HeaderLink to='/carrinho'>
-                            <img src='../../assets/icons/carrinho-de-compras.png' 
-                            alt='imagem-carrinho-de-compras' 
-                            classeName={Carrinho} />
+                    <LinkContainer>
+                        <HeaderLink to='/carrinho'>
+                            <img src={Carrinho} alt="carrinho" className="Carrinho" />
+                            <span className="cart-badge">{cartCount}</span>
                             Carrinho
-                            </HeaderLink>
-                        </LinkContainer>
+                        </HeaderLink>
+                    </LinkContainer>
                 </Options>
             </Content>
         </Container>

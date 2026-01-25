@@ -1,9 +1,9 @@
 
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Image } from "@phosphor-icons/react";
+import { ImagesIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from "react-hook-form";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import * as yup from "yup";
 import { api } from '../../../services/api';
@@ -17,9 +17,9 @@ import {
     LabelUpload,
     Select,
     SubmitButton,
-    ErroMessage
+    ErroMessage,
+    ContainerCheckBox
 } from "./styles";
-import { ProductTotalPrice } from "../../../components/CartItems/styles";
 
 const schema = yup
     .object({
@@ -30,85 +30,122 @@ const schema = yup
             .required('Digite o preço do produto')
             .typeError("Digite o preço do produto"),
         category: yup.object().required('Escolha uma categoria'),
-        offer: yup.bool(),        
+        offer: yup.bool(),
     });
 
 export function EditProducts() {
-    const [fileName, setFileName] = useState(null);
-    const [categories, setCategories] = useState([]);
-
+    const { id } = useParams();
     const navigate = useNavigate();
-    const {
-        state: { product },
-    } = useLocation();
 
-    useEffect(() => {
-        async function loadCategories() {
-            const { data } = await api.get('/categories');
-
-            setCategories(data);
-        }
-        loadCategories();
-    }, []);
+    const [product, setProduct] = useState(null);
+    const [categories, setCategories] = useState([]);
+    const [fileName, setFileName] = useState(null);
 
     const {
         register,
         handleSubmit,
+        control,
         formState: { errors },
     } = useForm({
         resolver: yupResolver(schema),
     });
+
+    async function loadProduct() {
+        try {
+            const { data } = await api.get(`/products/${id}`);
+            setProduct(data);
+        } catch (err) {
+            console.log("Erro ao carregar produto:", err);
+            toast.error("Erro ao carregar produto");
+        }
+    }
+
+    async function loadCategories() {
+        const { data } = await api.get('/categories');
+        setCategories(data);
+    }
+
+    useEffect(() => {
+        loadProduct();
+        loadCategories();
+    }, []);
+
     const onSubmit = async (data) => {
+        let normalized = String(data.price).replace(",", ".").trim();
+
+        let priceInCents;
+
+        // Se o usuário digitou sem ponto/vírgula (ex: 1699 → 16,99 ou 855 → 8,55)
+        if (!normalized.includes(".")) {
+            priceInCents = Number(normalized);
+        } else {
+            priceInCents = Math.round(Number(normalized) * 100);
+        }
+
         const productFormData = new FormData();
+        productFormData.append("name", data.name);
+        productFormData.append("description", data.description);
+        productFormData.append("price", priceInCents);
+        productFormData.append("category_id", data.category.id);
+        if (data.file?.length > 0) {
+            productFormData.append("file", data.file[0]);
+        }
+        productFormData.append("offer", data.offer);
 
-        productFormData.append('name', data.name);
-        productFormData.append('price', data.price * 100);
-        productFormData.append('category_id', data.category.id);
-        productFormData.append('file', data.file[0]);
-        productFormData.append('offer', data.offer);
+        await toast.promise(
+            api.put(`/products/${id}`, productFormData),
+            {
+                pending: "Editando produto...",
+                success: "Produto editado com sucesso!",
+                error: "Falha ao editar o produto",
+            }
+        );
 
-        await toast.promise( api.put(`/products/${product.id}`, productFormData), {
-            pending: 'Editando produto ....',
-            sucess: 'Produto editado com sucesso',
-            error: 'Falha ao editar o produto, tente novamente',
-        });
-
-        setTimeout(() => {
-            navigate('/admin/produtos');
-        }, 2000);
+        navigate('/admin/produtos');
     };
 
+    if (!product) {
+        return (
+            <p style={{ color: "#fff", textAlign: "center" }}>
+                Carregando produto...
+            </p>
+        );
+    }
 
     return (
         <Container>
             <Form onSubmit={handleSubmit(onSubmit)}>
                 <InputGroup>
                     <Label>Nome:</Label>
-                    <Input type="text" {...register("name")} defautValue={product.name} />
-                    <ErroMessage>{errors?.name}</ErroMessage>
+                    <Input type="text" defaultValue={product.name} {...register("name")} />
+                    <ErroMessage>{errors?.name?.message}</ErroMessage>
+                </InputGroup>
+
+                <InputGroup>
+                    <Label>Descrição:</Label>
+                    <Input type="text" defaultValue={product?.description} {...register("description")} />
+                    <ErroMessage>{errors?.description?.message}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
                     <Label>Preço:</Label>
-                    <Input type="number" {...register("price")} defautValue={product.price / 100}  />
+                    <Input type="number" defaultValue={product.price / 100} {...register("price")} />
                     <ErroMessage>{errors?.price?.message}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
                     <LabelUpload>
-                        <Image />
+                        <ImagesIcon />
                         <input
-                            type='file'
+                            type="file"
+                            accept="image/png, image/jpeg"
                             {...register("file")}
-                            accept='image/png. image/jpeg'
                             onChange={(value) => {
                                 setFileName(value.target.files[0]?.name);
-                                register("file").onChange(value);
                             }}
                         />
                         {fileName || "Upload do Produto"}
                     </LabelUpload>
-                    <ErroMessage>{errors?.file?.message}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
@@ -116,36 +153,28 @@ export function EditProducts() {
                     <Controller
                         name="category"
                         control={control}
-                         defautValue={product.category} 
+                        defaultValue={product.category_info}
                         render={({ field }) => (
                             <Select
                                 {...field}
                                 options={categories}
-                                getOptionLabel={(category) => category.name}
-                                getOptionValue={(category) => category.id}
+                                getOptionLabel={(c) => c.name}
+                                getOptionValue={(c) => c.id}
                                 placeholder="Categorias"
-                                menuPortalTarget={document.body}
-                                 defautValue={product.category} 
                             />
                         )}
                     />
-                    <ErroMessage>{errors?.category?.message}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
-                        <ContainerCheckBox>
-                            <input 
-                            type="checkbox" 
-                            defaultChecked={product.offer}
-                            {...register('offer')}
-                             />
-                            <Label> Produto em Oferta</Label>
-                        </ContainerCheckBox>
+                    <ContainerCheckBox>
+                        <input type="checkbox" defaultChecked={product.offer} {...register("offer")} />
+                        <Label>Produto em Oferta</Label>
+                    </ContainerCheckBox>
                 </InputGroup>
-                <SubmitButton>
-                    Editar Produto
-                </SubmitButton>
+
+                <SubmitButton>Editar Produto</SubmitButton>
             </Form>
         </Container>
-    )
+    );
 }

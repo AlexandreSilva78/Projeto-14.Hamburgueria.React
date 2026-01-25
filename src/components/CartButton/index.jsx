@@ -1,4 +1,4 @@
-import Cart from '../../assets/icons/Cart.svg';
+import Cart from '../../assets/icons/carrinho-de-compras.png';
 import { ContainerButton } from "./styles";
 
 export function CartButton({ ...props }) {

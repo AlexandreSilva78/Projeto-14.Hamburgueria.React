@@ -3,7 +3,7 @@ import Carousel from 'react-multi-carousel';
 import "react-multi-carousel/lib/styles.css";
 import { formatPrice } from '../../utils/formatPrice.js';
 import { api } from '../../services/api';
-import { Container, Title } from './style';
+import { Container, Title } from './styles.js';
 import { CardProduct } from '../CardProduct';
 
 
@@ -16,11 +16,14 @@ export function OffersCarousel() {
             const { data } = await api.get('/products');
 
             const onlyOffers = data
-            .filter((product) => product.offer)
-            .map((product) =>({
-                currencyValue: formatPrice(product.price), 
-                ...product,
-            }));
+                .filter((product) => product.offer)
+                .map((product) => ({
+                    ...product,
+                    currencyValue: formatPrice(product.price),
+                    url: product.path
+                        ? `http://localhost:3001/uploads/products/${product.path}`
+                        : null,
+                }));
 
 
             setOffers(onlyOffers);
@@ -31,7 +34,6 @@ export function OffersCarousel() {
 
     const responsive = {
         superLargeDesktop: {
-            // the naming can be any, depends on you.
             breakpoint: { max: 4000, min: 3000 },
             items: 4,
         },
@@ -56,7 +58,7 @@ export function OffersCarousel() {
             <Carousel
                 responsive={responsive}
                 infinite={true}
-                partialVisbile={false}
+                partialVisibile={false}
                 itemClass='carousel-item'
             >
                 {offers.map((product) => (

@@ -6,7 +6,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 
-import { Pencil, XCircleIcon } from '@phosphor-icons/react';
+import { CheckCircleIcon, PencilIcon, XCircleIcon } from '@phosphor-icons/react';
 import { useEffect, useState } from "react"
 import { formatPrice } from '../../../utils/formatPrice';
 import { useNavigate } from 'react-router-dom';
@@ -38,7 +38,7 @@ export function Products() {
     }
 
     function EditProduct(product){
-        navigate('/admin/editar-produto', {state: { product } });
+        navigate(`/admin/editar-produto/${product.id}`);
     }
 
     return (
@@ -70,7 +70,7 @@ export function Products() {
                                 </TableCell>
                                 <TableCell align="center">
                                     <EditButton onClick={() => EditProduct(product)}>
-                                        <Pencil />
+                                        <PencilIcon />
                                     </EditButton>
                                 </TableCell>
                             </TableRow>

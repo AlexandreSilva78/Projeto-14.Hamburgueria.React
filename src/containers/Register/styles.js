@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Link as ReactLink } from 'react-router-dom';
-import BackgroundLogin from '../../assets/background/background-black-rajado-login.jpg';
 import Background from '../../assets/background/background-fast-food-no-bg.png';
+import BackgroundImage from '../../assets/background/Burguer-na-brasa.png'
 
 export const Container = styled.div`
     display: flex;
@@ -17,14 +17,44 @@ export const LeftContainer = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url('${BackgroundLogin}');
-    background-size: cover;
-    background-position: center;
+    
+    
+    background-image: url(${BackgroundImage});
+    background-repeat: no-repeat;
+    background-size: cover; 
+    background-position: center center;
+    position: relative;
+`;
 
-    img {
-        width: 80%;
+export const LogoImage = styled.img`
+    width: 500px;
+    height: auto;
+    z-index: 2;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 100px;
+    mix-blend-mode: screen;
+    pointer-events: none; 
+
+    animation: pulse 2.4s ease-in-out infinite;
+    transform-origin: center;
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            filter: brightness(1);
+        }
+        50% {
+            transform: scale(1.06);
+            filter: brightness(1.15);
+        }
+        100% {
+            transform: scale(1);
+            filter: brightness(1);
+        }
     }
-`;    
+`;
 
 export const RightContainer = styled.div`
 
@@ -36,9 +66,12 @@ export const RightContainer = styled.div`
     height: 100%;
     width: 100%;
     max-width: 50%;
-
-    background: url('${Background}');
-    background-color: #1e1e1e;    
+ 
+    background: url(${Background});
+    background-color: ${({ theme }) => theme.mainBlack}; 
+    background-repeat: no-repeat;
+    background-position: center;
+       
     background-size: 700px;
 
     p{
@@ -99,6 +132,26 @@ export const InputContainer = styled.div`
         line-height: 80%;
         color: #ff4d4d;
         font-weight: 600;
+    }
+
+    .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+        input {
+            width: 100%;
+            padding-right: 45px;
+        }
+
+        button {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9758a6;
+        }
     }
 `;
 

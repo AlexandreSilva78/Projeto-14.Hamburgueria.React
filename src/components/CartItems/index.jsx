@@ -11,7 +11,7 @@ import TrashIcon from '../../assets/icons/trash.svg';
 import { formatPrice } from '../../utils/formatPrice';
 
 export function CartItems(){
-    const { cartProducts, decreaseProduct, increaseProduct } = useCart()
+    const { cartProducts, decreaseProduct, increaseProduct, deleteProduct } = useCart()
 
     return(
         <Table.Root>
@@ -33,7 +33,7 @@ export function CartItems(){
                                 <ProductImage src={product.url}/>
                             </Table.Td>
                             <Table.Td>{product.name}</Table.Td>
-                            <Table.Td>{product.currencyValue}</Table.Td>
+                            <Table.Td>{formatPrice(product.price)}</Table.Td>
                             <Table.Td>
                                 <ButtonGroup>
                                     <button onClick={() => decreaseProduct(product.id)}> - </button>

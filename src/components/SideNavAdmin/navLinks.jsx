@@ -1,4 +1,4 @@
-import { ListIcon, ListPlusIcon, ReceiptIcon } from "@phosphor-icons/react"
+import { ListIcon, ListPlusIcon, ReceiptIcon, FolderPlusIcon } from "@phosphor-icons/react"
 
 
 
@@ -21,5 +21,11 @@ export const navLinks = [
         label: 'Adicionar Produto',
         path: '/admin/novo-produto',
         icon: <ListPlusIcon />,
+    },
+    {
+        id: 4,
+        label: 'Adicionar Categoria',
+        path: '/admin/nova-categoria',
+        icon: <FolderPlusIcon />,
     },
 ];

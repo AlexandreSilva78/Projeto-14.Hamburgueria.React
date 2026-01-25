@@ -5,110 +5,60 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+
 import { useEffect, useState } from 'react';
 
-import { api } from '../../../services/api';
+import {api} from '../../../services/api';
 import { Row } from './row';
-import { orderStatusOptions } from './orderStatus';
-import { Filter, FilterOptions } from './styles';
-
-
 
 export function Orders() {
   const [orders, setOrders] = useState([]);
-  const [filteredOrders, setFilteredOrders] = useState([]);
-  const [activeStatus, setActiveStatus] = useState([0]);
-
-  const [rows, setRows] = setRows([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadOrders() {
-      const { data } = await api.get('orders');
-
-      setOrders(data);
-      setFilteredOrders(data);
+      try {
+        const response = await api.get('/orders');
+        setOrders(response.data);
+      } catch (error) {
+        console.error('Erro ao buscar pedidos:', error);
+      } finally {
+        setLoading(false);
+      }
     }
+
     loadOrders();
   }, []);
 
-  function createData(order) {
-    return {
-      name: order.user.name,
-      orderId: order._id,
-      date: order.creatAt,
-      status: order.status,
-      products: order.products,
-    };
+  if (loading) {
+    return <p>Carregando pedidos...</p>;
   }
-
-  useEffect(() => {
-    const newRows = filteredOrders.map((order) => createData(order));
-
-    setRows(newRows);
-  }, [filteredOrders]);
-
-  function handleStatus(status) {
-    if (status.id === 0) {
-      setFilteredOrders(orders)
-    } else {
-      const newOrders = orders.filter((order) => order.status === status.value)
-
-      setFilteredOrders(newOrders);
-    }
-    setActiveStatus(status.id);
-  }
-
-  useEffect(() => {
-    if(activeStatus === 0){
-      setFilteredOrders(orders);
-    } else {
-      const statusIndex = orderStatusOptions.findIndex( item => item.id === activeStatus,
-
-      );
-      const newFilteredOrders = orders.filter(
-        ( order ) => order.status === orderStatusOptions[statusIndex].value,
-      );
-      setFilteredOrders(newFilteredOrders);
-    }
-  }, [orders]);
 
   return (
+    <TableContainer component={Paper}>
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>Pedido</TableCell>
+            <TableCell>Id Cliente</TableCell>
+            <TableCell>Cliente</TableCell>
+            <TableCell>Data</TableCell>
+            <TableCell>Status</TableCell>
+            <TableCell>Produtos</TableCell>
+          </TableRow>
+        </TableHead>
 
-    <>
-      <Filter>
-        {orderStatusOptions.map((status) => (
-          <FilterOptions
-            key={status.id}
-            onClick={() => handleStatus(status)}
-            $isActiveStatus={activeStatus === status.id}
-          >
-            {status.label}</FilterOptions>
-        ))}
-
-      </Filter>
-      <TableContainer component={Paper}>
-        <Table aria-label="collapsible table">
-          <TableHead>
-            <TableRow>
-              <TableCell />
-              <TableCell>Pedido</TableCell>
-              <TableCell>Cliente</TableCell>
-              <TableCell>Data do Pedido</TableCell>
-              <TableCell>Status</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((row) => (
-              <Row
-                key={row.orderId}
-                row={row}
-                orders={orders}
-                setOrders={setOrders}
-              />
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </>
+        <TableBody>
+          {orders.map((order) => (
+            <Row
+              key={order._id}
+              row={order}
+              orders={orders}
+              setOrders={setOrders}
+            />
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 }

@@ -149,11 +149,10 @@ export function CompletePayment() {
                     </table>
                 </div>}
                 {intentId && (
-                    <a
-                        href={`https://dashboard.stripe.com/payments/${intentId}`}
-                        id="view-details"
-                        rel="noopener noreferrer"
+                    <button
+                        id="view-details" onClick={() => window.location.href = '/order-details'}
                         target="_blank"
+                        style={{ cursor: 'pointer' }}
                     >
                         Ver detalhes
                         <svg
@@ -175,7 +174,7 @@ export function CompletePayment() {
                                 fill="#0055DE"
                             />
                         </svg>
-                    </a>
+                    </button>
                 )}
                 <a
                     id="retry-button"

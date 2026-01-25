@@ -4,13 +4,17 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import * as yup from "yup";
 
-import Logo from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
+import { EyesIcon, EyeSlashIcon } from '@phosphor-icons/react';
+import { useState } from 'react';
+
+import Logo from '../../assets/logotipo/logo-melhorado-fundo-preto.png';
 import { Button } from '../../components/Button';
 import { useUser } from "../../hooks/UserContext";
-import { api } from "../../services/api";
+import { api } from "../../services/api.js";
 import {
     Container,
     LeftContainer,
+    LogoImage,
     RightContainer,
     Title,
     Form,
@@ -22,6 +26,8 @@ export function Login() {
 
     const navigate = useNavigate();
     const { putUserData } = useUser();
+    
+    const [showPassword, setShowPassword] = useState(false);
 
     const schema = yup
         .object({
@@ -51,11 +57,11 @@ export function Login() {
                 success: {
                     render() {
                         setTimeout(() => {
-                            if(userData?.admin){
+                            if (userData?.admin) {
                                 navigate('/admin/pedidos');
-                            }else{
-                            navigate('/'); 
-                            }                           
+                            } else {
+                                navigate('/');
+                            }
                         }, 2000);
                         return 'Login realizado com sucesso! 👌';
                     },
@@ -63,14 +69,15 @@ export function Login() {
                 error: 'Email ou senha incorretos.🤯',
             },
         );
-        putUserData(userData);     
+        putUserData(userData);
     };
 
     return (
         <Container>
             <LeftContainer>
-                <img src={Logo} alt='logo-sannyburguer' />
+                <LogoImage img src={Logo} alt='logo-sannyburguer' />
             </LeftContainer>
+
             <RightContainer>
                 <Title>
                     Olá, seja bem vindo ao <span> Sanny Burguer!</span>
@@ -86,7 +93,22 @@ export function Login() {
 
                     <InputContainer>
                         <label>Senha:</label>
-                        <input type="password" {...register("password")} />
+
+                        <div className="password-wrapper">
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                {...register("password")}
+                            />
+
+                            <button
+                                type="button"
+                                className="toggle-password"
+                                onClick={() => setShowPassword((prev) => !prev)}
+                            >
+                                {showPassword ? <EyeSlashIcon size={22} /> : <EyesIcon size={22} />}
+                            </button>
+                        </div>
+
                         <p>{errors?.password?.message}</p>
                     </InputContainer>
                     <Button type="submit">Entrar</Button>

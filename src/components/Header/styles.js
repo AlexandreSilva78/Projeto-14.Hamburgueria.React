@@ -1,12 +1,50 @@
 import { PopsicleIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const pulse = keyframes`
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.15);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+`;
+
+const runAcross = keyframes`
+  0% {
+    transform: translateX(0);
+  }
+
+  45% {
+    transform: translateX(0);
+  }
+
+  55% {
+    transform: translateX(120vw);
+  }
+
+  65% {
+    transform: translateX(-120vw);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+`;
 
 export const Container = styled.div`
     background-color: ${(props) => props.theme.mainBlack};
     width: 100%;
-    height: 72px;
+    height: 75px;
     padding: 0 56px;
+    overflow: hidden;
 `;
 export const Content = styled.nav`
     display: flex;
@@ -14,7 +52,9 @@ export const Content = styled.nav`
     justify-content: space-between;
 
     max-width: 1280px;
-    margin: 0 auto;
+    
+    margin-left: 15%;
+    margin-top: -75px;
 `;
 export const Navigation = styled.nav`
     display: flex;
@@ -34,9 +74,33 @@ export const Navigation = styled.nav`
         }
     }
 `;
+
+export const LeftLogo = styled.img`
+  width: 50px;
+  max-width: 80%;
+  height: auto;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;   
+
+  position: relative;
+  z-index: 2;
+
+  animation:
+    ${pulse} 2.8s ease-in-out infinite,
+    ${runAcross} 25s ease-in-out infinite;
+
+  transform-origin: center;
+`;
+
 export const HeaderLink = styled(Link)`
-    color: ${(props) => (props.$iisActive ? (props) => props.theme.purple : props.theme.white)};
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: ${(props) => (props.$isActive ? (props) => props.theme.purple : props.theme.white)};
     border-bottom: ${ (props) => (props.$isActive ? `1px solid ${(props) => props.theme.purple}` : 'none')};
+
     padding-bottom: 5px;
     text-decoration: none;
     font-size: 14px;
@@ -47,8 +111,24 @@ export const HeaderLink = styled(Link)`
     }
 
     .Carrinho {
-        margin: 10px;
-        width: 10px;
+        margin: 28px;
+        width: 28px;
+    }
+
+    .cart-badge {
+        position: absolute;
+        top: 32px;
+        right: 30px;
+        background: red;
+        color: white;
+        width: 18px;
+        height: 18px;
+        font-size: 12px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
     }
 `;
 export const Options = styled.div`
@@ -85,4 +165,13 @@ export const Logout = styled.button`
     font-weight: 700;
     background-color: transparent;
     border: none;
+`;
+export const LoginLink = styled(Link)`
+    color: rgb(66 241 12);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+        opacity: 0.8;
+    }
 `;

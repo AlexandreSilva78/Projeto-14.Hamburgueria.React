@@ -5,15 +5,17 @@ import { useCart } from '../../hooks/CartContext';
 
 export function CardProduct({ product }) {
     const { putProductInCart } = useCart();
-    
+
     return (
         <Container>
-            <CardImage src={product.url} alt={product.name} />
-            <di>
+            <CardImage src={product.url}
+                alt={product.name} />
+            <div>
                 <p>{product.name}</p>
-                <strong>R$ {product.currencyValue}</strong>
-            </di>
-            <CartButton onClic={() => putProductInCart(product)}></CartButton>
+                <small>{product.description}</small>
+                <strong>{product.currencyValue}</strong>
+            </div>
+            <CartButton onClick={() => putProductInCart(product)}></CartButton>
         </Container>
     );
 }

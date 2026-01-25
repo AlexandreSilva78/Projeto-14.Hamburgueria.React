@@ -1,6 +1,6 @@
 
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Image } from "@phosphor-icons/react";
+import { ImageIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -17,13 +17,15 @@ import {
     Select,
     SubmitButton,
     ErroMessage,
-    ContainerCheckBox
+    ContainerCheckBox,
+    HelperText
 } from "./styles";
 import { toast } from "react-toastify";
 
 const schema = yup
     .object({
         name: yup.string().required('Digite o nome do produto'),
+        description: yup.string().required('Digite a descrição do produto'),
         price: yup
             .number()
             .positive()
@@ -31,17 +33,20 @@ const schema = yup
             .typeError("Digite o preço do produto"),
         category: yup.object().required('Escolha uma categoria'),
         offer: yup.bool(),
-        file: yup.mixed().test('required', 'Escolha um arquivo para continuar', value => {
-            return value && value.length > 0;
-        }).test('fileSize', 'Carregue arquivos até 3mb', (value) => {
-            return value && value.length > 0 && value[0].size <= 30000;
-        }).test('type', 'Carregue apenas imagens em PNG ou JPEG', (value) => {
-            return (
-                value &&
-                value.length > 0 && (
-                    value[0].type === 'image/jpeg' || value[0].type === 'image/png')
-            );
-        }),
+        file: yup.mixed()
+            .test('required', 'Escolha um arquivo para continuar', value => {
+                return value && value.length > 0;
+            })
+            .test('fileSize', 'Carregue arquivos até 5mb', (value) => {
+                return value && value.length > 0 && value[0].size <= 5 * 1024 * 1024;
+            })
+            .test('type', 'Carregue apenas imagens em PNG ou JPEG', (value) => {
+                return (
+                    value &&
+                    value.length > 0 && (
+                        value[0].type === 'image/jpeg' || value[0].type === 'image/png')
+                );
+            }),
     })
     .required();
 
@@ -63,6 +68,7 @@ export function NewProducts() {
     const {
         register,
         handleSubmit,
+        control,
         formState: { errors },
     } = useForm({
         resolver: yupResolver(schema),
@@ -71,14 +77,15 @@ export function NewProducts() {
         const productFormData = new FormData();
 
         productFormData.append('name', data.name);
-        productFormData.append('price', data.price * 100);
-        productFormData.append('category_id', data.category.id);
+        productFormData.append("description", data.description);
+        productFormData.append('price', Number(data.price) * 100);
+        productFormData.append('category_id', Number(data.category?.id));
         productFormData.append('file', data.file[0]);
-        productFormData.append('offer', data.offer);
+        productFormData.append('offer', Boolean(data.offer));
 
-        await toast.promise( api.post('/products', productFormData), {
+        await toast.promise(api.post('/products', productFormData), {
             pending: 'Adicionando produto ....',
-            sucess: 'Produto criado com sucesso',
+            success: 'Produto criado com sucesso',
             error: 'Falha ao adicionar o produto, tente novamente',
         });
 
@@ -93,29 +100,36 @@ export function NewProducts() {
             <Form onSubmit={handleSubmit(onSubmit)}>
                 <InputGroup>
                     <Label>Nome:</Label>
-                    <Input type="text" {...register("name")} />
+                    <Input type="text" placeholder="Digite o nome do produto" {...register("name")} />
                     <ErroMessage>{errors?.name}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
+                    <Label>Descrição:</Label>
+                    <Input type="text" placeholder="Digite a descrição do produto" {...register("description")} />
+                    <ErroMessage>{errors?.description?.message}</ErroMessage>
+                </InputGroup>
+
+                <InputGroup>
                     <Label>Preço:</Label>
-                    <Input type="number" {...register("price")} />
+                    <Input type="number" placeholder="Digite o valor do produto" {...register("price")} />
+                    <HelperText>Supported format: 1900, 19,00 e 19.00</HelperText>
                     <ErroMessage>{errors?.price?.message}</ErroMessage>
                 </InputGroup>
 
                 <InputGroup>
                     <LabelUpload>
-                        <Image />
+                        <ImageIcon />
                         <input
                             type='file'
                             {...register("file")}
-                            accept='image/png. image/jpeg'
+                            accept='image/png, image/jpeg'
                             onChange={(value) => {
                                 setFileName(value.target.files[0]?.name);
                                 register("file").onChange(value);
                             }}
                         />
-                        {fileName || "Upload do Produto"}
+                        {fileName || "Upload do Produto Até 5Mb"}
                     </LabelUpload>
                     <ErroMessage>{errors?.file?.message}</ErroMessage>
                 </InputGroup>
@@ -138,16 +152,16 @@ export function NewProducts() {
                     />
                     <ErroMessage>{errors?.category?.message}</ErroMessage>
                 </InputGroup>
-                
-                                <InputGroup>
-                                        <ContainerCheckBox>
-                                            <input 
-                                            type="checkbox" 
-                                            {...register('offer')}
-                                             />
-                                            <Label> Produto em Oferta</Label>
-                                        </ContainerCheckBox>
-                                </InputGroup>
+
+                <InputGroup>
+                    <ContainerCheckBox>
+                        <input
+                            type="checkbox"
+                            {...register('offer')}
+                        />
+                        <Label> Produto em Oferta</Label>
+                    </ContainerCheckBox>
+                </InputGroup>
                 <SubmitButton>
                     Adicionar Produto
                 </SubmitButton>

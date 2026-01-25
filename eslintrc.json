@@ -1,40 +1,42 @@
 {
+    "root": true,
     "env": {
         "browser": true,
-        "es2021": true
+        "es2020": true
     },
     "extends": [
+        "eslint:recommended",
         "plugin:react/recommended",
-        "standard",
+        "plugin:react/jsx-runtime",
         "plugin:react-hooks/recommended",
         "plugin:prettier/recommended"
     ],
+    "ignorePatterns": [
+        "dist/"
+    ],
     "parserOptions": {
-        "ecmaFeatures": {
-            "jsx": true
-        },
-        "ecmaVersion": 12,
+        "ecmaVersion": "latest",
         "sourceType": "module"
     },
+    "settings": {
+        "react": {
+            "version": "18.2"
+        }
+    },
     "plugins": [
-        "react",
-        "eslint-plugin-import-helpers",
-        "react-hooks",
-        "prettier"
+        "react-refresh",
+        "prettier",
+        "eslint-plugin-import-helpers"
     ],
     "rules": {
-        "prettier/prettier":"error",
-        "react-hooks/rules-of-hooks": "error",
-        "react-hooks/exhaustive-deps": "warn",
-        "no-unused-vars": "warn",
         "import-helpers/order-imports": [
             "warn",
             {
                 "newlinesBetween": "always",
                 "groups": [
-                    "/^react/",
+                    "/^node/",
                     "module",
-                    "/^@shared/",
+                    "/^@\\//",
                     [
                         "parent",
                         "sibling",

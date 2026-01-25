@@ -1,9 +1,9 @@
 import { SignOutIcon } from '@phosphor-icons/react';
-import logo from '../../assets/logotipo/logo-sanny-burguer-removebg.png';
+import logo from '../../assets/logotipo/logo-melhorado-fundo-preto.png';
 
 import { useUser } from '../../hooks/UserContext';
 import { navLinks } from './navLinks';
-import { Container, NavLink, NavLinkContainer, Footer } from './styles';
+import { Container, NavLink, NavLinkContainer, Text, Footer } from './styles';
 import { useResolvedPath } from 'react-router-dom';
 
 
@@ -29,9 +29,9 @@ export function SideNavAdmin() {
                     ))}
                 </NavLinkContainer>
                 <Footer>
-                    <NavLink to='/login' onClick={logout}>
+                    <NavLink to='/admin/login' onClick={logout}>
                         <SignOutIcon />
-                        <p>Sair</p>
+                        <Text>Sair</Text>
                     </NavLink>
                 </Footer>
             </Container>

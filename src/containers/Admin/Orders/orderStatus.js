@@ -6,13 +6,13 @@ export const orderStatusOptions = [
     },
     { 
         id: 1, 
-        value: 'Pedido Reaizado', 
-        label: 'Pedido Reaizado' 
+        value: 'Pedido realizado', 
+        label: 'Pedido realizado' 
     },
     {
          id: 2, 
-         value: 'Em Preparação', 
-         label: 'Em Preparação' 
+         value: 'Em preparo', 
+         label: 'Em preparo' 
     },
     { 
         id: 3, 

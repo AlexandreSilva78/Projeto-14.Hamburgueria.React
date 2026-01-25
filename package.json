@@ -1,5 +1,5 @@
 {
-  "name": "hamburgueria",
+  "name": "Hamburgueria.React",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,9 +19,10 @@
     "@mui/icons-material": "^7.3.5",
     "@mui/material": "^7.3.5",
     "@phosphor-icons/react": "^2.1.10",
-    "@stripe/react-stripe-js": "^5.4.0",
-    "@stripe/stripe-js": "^8.5.2",
+    "@stripe/react-stripe-js": "^5.4.1",
+    "@stripe/stripe-js": "^8.6.1",
     "axios": "^1.13.2",
+    "prop-types": "^15.8.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-hook-form": "^7.66.0",
@@ -29,7 +30,7 @@
     "react-router-dom": "^7.9.5",
     "react-select": "^5.10.2",
     "react-toastify": "^11.0.5",
-    "styled-components": "^6.1.19",
+    "styled-components": "5.3.11",
     "yup": "^1.7.1"
   },
   "devDependencies": {

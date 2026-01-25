@@ -11,6 +11,7 @@ export const ContainerButton = styled.button`
     font-size: 30px;
     color: #fff;
     cursor: pointer;
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.8);
 
     &:hover {
         background-color: #6f357c;

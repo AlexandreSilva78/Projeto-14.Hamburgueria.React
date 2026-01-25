@@ -32,3 +32,12 @@ export const FilterOptions = styled.button`
     line-height: 20px;
     padding-bottom: 5px;
 `;
+
+export const OfferSquare = styled.div`
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid ${({ isOffer }) => ( isOffer ? "green" : "red")};
+  background-color: ${({ isOffer }) => (isOffer ? "green" : "transparent")};
+  margin: 0 auto;
+`;

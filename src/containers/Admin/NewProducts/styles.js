@@ -84,5 +84,12 @@ export const ContainerCheckBox = styled.div`
 
     input {
         cursor: pointer;
-    }
+    }   
+`;
+
+export const HelperText = styled.small`
+        font-size: 12px;
+        color: #cfcfcf;
+        margin-top: 4px;
+        display: block;
 `;

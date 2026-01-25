@@ -33,56 +33,72 @@ export default function CheckoutForm() {
 
         setIsLoading(true);
 
-        const { error, paymentIntent } = await stripe.confirmPayment({
-            elements,
-            redirect: 'if_required',
-        });
-        if (error) {
-            setMessage(error.message);
-            toast.error(error.message);
-        } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-            setMessage("An unexpected error occurred.");
-        }
+        const products = cartProducts.map((p) => ({
+            id: p.id,
+            name: p.name,
+            quantity: p.quantity,
+            price: p.price,
+            path: p.path,
+        }));
 
         try {
-            const products = cartProducts.map((product) => {
-                return {
-                    id: product.id,
-                    quantity: product.quantity,
-                    price: product.price,
-                };
+
+            const { data } = await api.post('/create-payment-intent', { products });
+
+            const clientSecret = data.clientSecret;
+
+            const { error: submitError } = await elements.submit();
+            if (submitError) {
+                toast.error(submitError.message);
+                setIsLoading(false);
+                return;
+            }
+
+            const { error, paymentIntent } = await stripe.confirmPayment({
+                elements,
+                clientSecret,
+                redirect: 'if_required',
             });
-            const { status } = await api.post(
+
+            if (error) {
+                toast.error(error.message);
+                setMessage(error.message);
+                setIsLoading(false);
+                return;
+            }
+
+            const userJSON = localStorage.getItem('sannyburguer:userData');
+            const user = userJSON ? JSON.parse(userJSON) : null;
+
+            const body = {
+                products,
+                user: {
+                    id: user?.id,
+                    name: user?.name,
+                }
+            };
+
+            const { data: orderCreated, status } = await api.post(
                 '/orders',
-                { products },
-                {
-                    validateStatus: () => true,
-                },
+                body,
+                { validateStatus: () => true },
             );
 
             if (status === 200 || status === 201) {
-                setTimeout(() => {
-                    navigate(
-                        `/complete?payment_intent_client_secret=${paymentIntent.client_secret}`,
-                    );
-                }, 3000);
-
                 clearCart();
                 toast.success('Pedido realizado com sucesso! 👌');
-            } else if (status === 409) {
-                toast.error('Falha ao realizar o pedido.😉');
+
+                localStorage.setItem('lastOrder', JSON.stringify(orderCreated));
+
+                navigate(`/complete?payment_intent_client_secret=${paymentIntent.client_secret}`);
+
             } else {
                 throw new Error();
             }
 
         } catch (error) {
             toast.error('😭 Falha no sistema! Tente novamente.🤯');
-        }/* else {
-            
-                    navigate(
-                        `/complete?payment_intent_client_secret=${paymentIntent.client_secret}`,
-                    );
-        }*/
+        }
 
         setIsLoading(false);
     };
@@ -99,7 +115,7 @@ export default function CheckoutForm() {
                 <button
                     disabled={isLoading || !stripe || !elements}
                     id="submit"
-                    className="buttom"
+                    className="button"
                 >
                     <span id="button-text">
                         {isLoading ? (
@@ -109,21 +125,20 @@ export default function CheckoutForm() {
                         )}
                     </span>
                 </button>
-                {/* Show any error or success messages */}
                 {message && <div id="payment-message">{message}</div>}
             </form>
 
             <div id="dpm-annatotion">
                 <p>
                     Os métodos de pagamento são disponibilizados de acordo com sua região.&nbsp;
-                    <link
+                    <a
                         href={dpmCheckerLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         id="dpm-integration-checker"
                     >
                         Ver métodos de pagamento
-                    </link>
+                    </a>
                 </p>
             </div>
         </div>

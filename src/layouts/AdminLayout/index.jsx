@@ -3,25 +3,32 @@ import { SideNavAdmin } from '../../components/SideNavAdmin';
 import { Container } from './styles';
 
 export function AdminLayout() {
-    const { admin: isAdmin } = JSON.parse(
-        localStorange.getItem('sannyburguer:userData'),
+    const userData = localStorage.getItem('sannyburguer:userData');
+
+    if (!userData) {
+        return <Navigate to="/admin/login" replace />;
+    }
+
+    let user;
+
+    try {
+        user = JSON.parse(userData);
+    } catch {
+        return <Navigate to="/admin/login" replace />;
+    }
+
+    if (!user.admin) {
+        return <Navigate to="/" replace />;
+    }
+
+    return (
+        <Container>
+            <SideNavAdmin />
+            <main>
+                <section>
+                    <Outlet />
+                </section>
+            </main>
+        </Container>
     );
-
-    return isAdmin ?
-        (
-            <>
-                <Container>                   
-                    
-                    <SideNavAdmin />
-                    <main>
-                        <section>
-                            <Outlet />
-                        </section>
-                    </main>
-                </Container>
-            </>
-        ) : (
-            <Navigate to='/login' />
-
-        );
 }

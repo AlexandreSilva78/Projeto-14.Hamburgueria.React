@@ -2,11 +2,12 @@ import styled from "styled-components";
 
 export const Container = styled.div`
     background-color: #ffffff;
-    border-radius: 20px;
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     margin-bottom: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.8);
 
     * {
         color: #484848;

@@ -5,6 +5,7 @@ export const Root = styled.table`
     border-collapse: collapse;
     background-color: #fff;
     border-radius: 20px;
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.8);
 `;
 
 export const Header = styled.thead``;

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { CardProduct } from "../../components/CardProduct";
 import { api } from "../../services/api";
 import { formatPrice } from "../../utils/formatPrice";
-import { 
-    Container, 
-    Banner, 
-    CategoryMenu, 
-    ProductsContainer, 
-    CategoryButton 
+import {
+    Container,
+    Banner,
+    CategoryMenu,
+    ProductsContainer,
+    CategoryButton
 } from "./styles";
 
 export function Menu() {
@@ -19,46 +19,43 @@ export function Menu() {
 
     const navigate = useNavigate();
 
-    const { search } = useLocation();
-
-    const queryParams = new URLSearchParams(search);
+    const [searchParams] = useSearchParams();
 
 
     const [activeCategory, setActiveCategory] = useState(() => {
-        const categoryFromQuery = +queryParams.get('categoria');
+        const categoryFromQuery = Number(searchParams.get('categoria'));
 
-        if (categoryId) {
-            return categoryId;
-        }
-        return 0;
+        return Number(searchParams.get('categoria')) || 0;
     });
-    
+
 
     useEffect(() => {
         async function loadCategories() {
             const { data } = await api.get('/categories');
 
-            const newCategories = [{id: 0, name: 'Todas'}, ...data];
+            const newCategories = [{ id: 0, name: 'Todas' }, ...data];
 
             setCategories(newCategories);
         }
 
-    
-            async function loadProducts() {
-                const { data } = await api.get('/products');
-    
-                const newProducts = data
-                .map((product) =>({
-                    currencyValue: formatPrice(product.price), 
-                    ...product,
-                }));
-    
-    
-                setProducts(newProducts);
-            }
 
-            loadCategories();    
-            loadProducts();
+        async function loadProducts() {
+            const { data } = await api.get('/products');
+
+            const newProducts = data.map((product) => ({
+                ...product,
+                currencyValue: formatPrice(product.price),
+                url: product.path
+                    ? `http://localhost:3001/uploads/products/${product.path}`
+                    : null,
+            }));
+
+
+            setProducts(newProducts);
+        }
+
+        loadCategories();
+        loadProducts();
     }, []);
 
     useEffect(() => {
@@ -77,17 +74,17 @@ export function Menu() {
             <Banner>
                 <h1>O MELHOR
                     <br />
-                    HANBURGUER
+                    HANBÚRGUER
                     <br />
                     ESTÁ AQUI!
-                <span>Esse cardápio está irresistível</span>
+                    <span>Esse cardápio está irresistível</span>
                 </h1>
             </Banner>
             <CategoryMenu>
                 {categories.map((category) => (
-                    <CategoryButton 
-                    key={category.id}
-                    $isActiveCategory={category.id === activeCategory}
+                    <CategoryButton
+                        key={category.id}
+                        $isActiveCategory={category.id === activeCategory}
                         onClick={() => {
                             navigate(
                                 {
@@ -97,7 +94,7 @@ export function Menu() {
                                 {
                                     replace: true,
                                 },
-                            );                            
+                            );
                             setActiveCategory(category.id);
                         }}
                     >
@@ -105,11 +102,11 @@ export function Menu() {
                     </CategoryButton>
                 ))}
             </CategoryMenu>
-                <ProductsContainer>
-                    {filteredProducts.map(product => (
-                        <CardProduct product={product} key={product.id} />
-                    ))}
-                </ProductsContainer>
-            </Container>
+            <ProductsContainer>
+                {filteredProducts.map(product => (
+                    <CardProduct product={product} key={product.id} />
+                ))}
+            </ProductsContainer>
+        </Container>
     );
 }

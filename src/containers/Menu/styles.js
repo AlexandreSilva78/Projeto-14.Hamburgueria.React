@@ -1,8 +1,6 @@
 import styled from "styled-components";
 import BannerHamburguer from "../../assets/banner/bannerHamburguer.svg";
 import Background from '../../assets/background/background-fast-food-no-bg.png';
-import { Link } from "react-router-dom";
-
 
 export const Container = styled.div`
     width: 100%;
@@ -52,13 +50,13 @@ export const CategoryMenu = styled.div`
     margin-top: 30px;
 `;
 
-export const CategoryButton = styled(Link)`
+export const CategoryButton = styled.button`
     text-decoration: none;
     cursor: pointer;
     background: none;
-    color: ${props => props.$isActiveCategory ? '#9758a6' : '#e9baf5ff'};
-    font-size: 24px;
-    font-weight: 500;
+    color: ${props => props.$isActiveCategory ? '#9758a6' : 'rgb(229 245 5)'};
+    font-size: 30px;
+    font-weight: 700;
     padding-bottom: 5px;
     line-height: 20px;
     border: none;
