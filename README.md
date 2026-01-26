@@ -1,16 +1,137 @@
-# React + Vite
+# 🍔 Projeto Hamburgueria React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🔗 **Repositório Frontend:**  
+https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React  
 
-Currently, two official plugins are available:
+🔗 **Repositório API:**  
+https://github.com/AlexandreSilva78/Projeto-14.1.SannyHamburgueria.Api  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 📖 Descrição do Projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O **Projeto Hamburgueria** é uma aplicação **Full Stack** desenvolvida para simular o funcionamento completo de uma hamburgueria online, incluindo:
 
-## Expanding the ESLint configuration
+- Cadastro e login de usuários
+- Área administrativa
+- Gerenciamento de produtos e categorias
+- Carrinho de compras
+- Criação e acompanhamento de pedidos
+- Integração com API própria
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O frontend foi desenvolvido em **React**, consumindo uma **API REST** construída separadamente.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+### Frontend
+- React
+- Vite
+- JavaScript (ES6+)
+- CSS
+- Axios
+- React Router DOM
+
+### Backend (API)
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- JWT (Autenticação)
+- Multer
+- Stripe (pagamentos)
+- Docker
+
+---
+
+## 🖼️ Visão Geral das Áreas do Sistema
+
+### 🏠 Home
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/home-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 🔐 Área de Login
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/area-login-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 📝 Cadastro de Usuário
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/cadastro-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 🛒 Área de Compra
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/area-compra-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 🏷️ Área de Categoria e Ofertas
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/area-categoria-oferta-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 💳 Área de Pagamento e Pedido
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/areas-pagamento-pedido-nova-categoria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 📦 Status do Pedido
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/status-pedido-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 🔑 Login Administrativo
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/login-admin-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### 📋 Administração de Produtos
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/admin-produtos-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+### ➕ Adicionar Produto
+<p align="center">
+  <img src="https://github.com/AlexandreSilva78/Projeto-14.Hamburgueria.React/blob/main/src/assets/img/adicionar-produto-hamburgueria.png" width="350" height="350"/>
+</p>
+
+---
+
+## 🚀 Como Executar o Projeto
+
+### Frontend
+```bash
+pnpm install
+pnpm dev
+
+📌 Status do Projeto
+
+✅ Projeto funcional
+🚧 Melhorias futuras e refatorações possíveis
+
+👨‍💻 Autor
+
+Alexandre Silva
+Projeto desenvolvido durante o curso Dev Club – Full Stack Pro (Certificado MEC)
+
+⭐ Se gostou do projeto, não esqueça de deixar uma estrela no repositório!
