@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 import { ToastContainer } from "react-toastify";
 import { ThemeProvider } from 'styled-components';
 import { Elements } from '@stripe/react-stripe-js';
@@ -19,9 +19,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <GlobalStyles />
       <AppProvider>
         <Elements stripe={stripePromise}>
-          <BrowserRouter>
+          <HashRouter>
             <Router />
-          </BrowserRouter>
+          </HashRouter>
         </Elements>
         <ToastContainer autoClose={2000} theme="colored" />
       </AppProvider>
